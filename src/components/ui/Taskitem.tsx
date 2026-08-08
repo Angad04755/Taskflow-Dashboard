@@ -16,34 +16,27 @@ export default function TaskItem({
   const navigate = useNavigate();
 
   return (
-    <div
-      className="task-item"
-      onClick={() => navigate(`/tasks/${task.id}`)}
-    >
+    <div className="task-item">
       <input
         type="checkbox"
-        checked={task.completed === true}
-        onClick={(e) => e.stopPropagation()}
-        onChange={() => onToggle()}
+        checked={task.completed}
+        onChange={onToggle}
       />
 
       <p
-        className={`task-title ${
-          task.completed ? "completed" : ""
-        }`}
+        className={`task-title ${task.completed ? "completed" : ""}`}
+        onClick={() => navigate(`/tasks/${task.id}`)}
       >
         {task.title}
       </p>
 
       <button
         className="delete-btn"
-        onClick={(e) => {
-          e.stopPropagation();
-          onDelete();
-        }}
+        onClick={onDelete}
       >
         Delete
       </button>
     </div>
   );
 }
+
