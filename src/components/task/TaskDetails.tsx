@@ -5,6 +5,7 @@ import { getTaskById } from "../../services/GetTaskById";
 import { DeleteTask } from "../../services/DeleteTask";
 import "./TaskDetails.css";
 import { toast } from "sonner";
+import { SyncLoader } from "react-spinners";
 
 export default function TaskDetails() {
   const { id } = useParams();
@@ -42,13 +43,13 @@ export default function TaskDetails() {
       await DeleteTask(task.id);
       toast.success("Task Deleted");
       navigate("/");
-    } catch (error) {
-      console.error(error.message);
+    } catch (error: any) {
+      toast.error(error.message);
     }
   };
 
   if (loading) {
-    return <div className="details-loading">Loading...</div>;
+    return <div className="details-loading"><SyncLoader/></div>;
   }
 
   if (error) {

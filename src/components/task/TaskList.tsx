@@ -7,14 +7,16 @@ import {
   UpdateTask,
 } from "../../redux/slices/TaskSlice";
 
+
 import { GetTasks } from "../../services/GetTasks";
 import { DeleteTask as DeleteTaskApi } from "../../services/DeleteTask";
 import { toggleTask } from "../../services/UpdateTask";
-
+import { SyncLoader } from "react-spinners";
 import TaskItem from "../ui/Taskitem";
 import InputTask from "./InputTask";
 
 import "./TaskList.css";
+import { toast } from "sonner";
 
 export default function TaskList() {
   const dispatch = useDispatch<AppDispatch>();
@@ -24,28 +26,25 @@ export default function TaskList() {
   );
 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const completedTasks = tasks.filter((item) => item.completed === true);
 
   useEffect(() => {
     const fetchTasks = async () => {
       try {
         setLoading(true);
-        setError("");
 
         const data = await GetTasks();
 
         dispatch(SetTask(data));
-      } catch (error) {
-        console.error(error);
-        setError("Failed to fetch tasks.");
+      } catch (error: any) {
+        toast.error(error.message);
       } finally {
         setLoading(false);
       }
     };
 
     fetchTasks();
-  }, [dispatch]);
+  }, []);
 
   const handleToggle = async (id: number) => {
     try {
@@ -56,8 +55,8 @@ export default function TaskList() {
       await toggleTask(id, !task.completed);
 
       dispatch(UpdateTask(id));
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      toast.error(error.message);
     }
   };
 
@@ -66,26 +65,20 @@ export default function TaskList() {
       await DeleteTaskApi(id);
 
       dispatch(DeleteTask(id));
+      toast.success("Task Deleted")
     } catch (error) {
       console.error(error);
     }
   };
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <div className="loading"><SyncLoader/></div>;
   }
 
-  if (error) {
+  if (!tasks) {
     return (
       <div className="error">
-        <p>{error}</p>
-
-        <button
-          className="retry-btn"
-          onClick={() => window.location.reload()}
-        >
-          Retry
-        </button>
+        <p>Couldn't Load Tasks Currently</p>
       </div>
     );
   }
@@ -107,8 +100,8 @@ export default function TaskList() {
           <TaskItem
             key={task.id}
             task={task}
-            onToggle={handleToggle}
-            onDelete={handleDelete}
+            onToggle={() => handleToggle(task.id)}
+            onDelete={() => handleDelete(task.id)}
           />
         ))}
       </div>

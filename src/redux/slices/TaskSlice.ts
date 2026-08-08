@@ -27,7 +27,7 @@ const TaskSlice = createSlice({
             const task = state.items.find((item) => item.id === action.payload);
 
             if (task) {
-                task.completed = true;
+                task.completed = !task.completed;
             }
         }
     }

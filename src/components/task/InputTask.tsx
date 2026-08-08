@@ -1,5 +1,4 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
 import { AddTasks } from "../../services/AddTasks";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
@@ -10,7 +9,7 @@ function InputTask() {
   const [title, setTitle] = useState("");
   const dispatch = useDispatch();
 
-  const handleAddTask = async (e: FormEvent<HTMLFormElement>) => {
+  const handleAddTask = async (e: any) => {
     e.preventDefault();
 
     if (!title.trim()) {

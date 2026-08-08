@@ -4,8 +4,8 @@ import type { Task } from "../../types/Task";
 
 interface TaskItemProps {
   task: Task;
-  onToggle: (id: number) => void;
-  onDelete: (id: number) => void;
+  onToggle: () => void;
+  onDelete: () => void;
 }
 
 export default function TaskItem({
@@ -24,7 +24,7 @@ export default function TaskItem({
         type="checkbox"
         checked={task.completed === true}
         onClick={(e) => e.stopPropagation()}
-        onChange={() => onToggle(task.id)}
+        onChange={() => onToggle()}
       />
 
       <p
@@ -39,7 +39,7 @@ export default function TaskItem({
         className="delete-btn"
         onClick={(e) => {
           e.stopPropagation();
-          onDelete(task.id);
+          onDelete();
         }}
       >
         Delete
