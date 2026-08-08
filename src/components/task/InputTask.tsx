@@ -36,7 +36,7 @@ function InputTask() {
   };
 
   return (
-    <form className="form-container" onSubmit={handleAddTask}>
+    <form className="form-container" onSubmit={() => handleAddTask(title)}>
       <input
         type="text"
         placeholder="Write Something..."
